@@ -34,6 +34,9 @@ const TripSoonSection = ({ tripData }) => {
               height={480}
               loading="lazy" 
               decoding="async" 
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
             />
           </div>
         </div>

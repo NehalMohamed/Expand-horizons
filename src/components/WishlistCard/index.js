@@ -95,6 +95,9 @@ const WishlistCard = ({ trip, onWishlistUpdate }) => {
           alt={trip.trip_name} 
           loading="lazy" 
           decoding="async" 
+          draggable={false}
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
                 />
           <span
             className="wishlist-date"

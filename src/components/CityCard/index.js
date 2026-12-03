@@ -39,6 +39,9 @@ const CityCard = (slide) => {
             className="card-image"
             loading="lazy" 
             decoding="async" 
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
           />
         </div>
         <Card.Body className="card-body">

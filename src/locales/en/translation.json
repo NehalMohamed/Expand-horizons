@@ -132,15 +132,15 @@
   },
   "testimonial": {
     "title": "We Love To Hear From You",
-    "subtitle": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit laborum.",
-    "content1": "Nunc cursus in tellus quis luctus. Pellentesque sapien lacus, facilisis non purus quis, placerat gravida lorem. Sed feugiat tortor eu enim dapibus dictum. Praesent non dolor efficitur, lacinia dui volutpat, elementum lacus. Praesent sit amet risus semper, iaculis enim in, bibendum nibh.",
-    "content2": "Maecenas quis venenatis ipsum, id hendrerit ligula. Donec a sem ut erat molestie feugiat ac ut elit. Proin consectetur nulla et ex molestie, quis semper nibh dignissim. Aliquam euismod lacus et sem tincidunt, at porta quam molestie. Sed blandit nibh leo, vel congue odio aliquam non. Etiam scelerisque a odio sed euismod. Proin eget elementum ipsum. Nam et viverra tortor. Mauris tempor nibh odio, id blandit arcu blandit et. Nunc vel dolor porttitor, cursus tortor id, accumsan felis.",
-    "content3": "Aenean ornare metus purus, porta pretium felis pretium sed. Proin placerat tortor a mauris volutpat lacinia. Etiam condimentum vehicula vehicula."
+    "subtitle": "Your feedback helps us shape unforgettable journeys.",
+    "content1": "At Expand Horizons, every traveler's experience matters to us. Whether you are planning your first journey to Egypt or returning for another adventure, we would love to hear your thoughts, questions, and suggestions.",
+    "content2": "Your insights help us refine our tours, elevate our service, and create experiences that exceed expectations. Our dedicated team carefully reviews every message and is committed to responding promptly and personally.",
+    "content3": "Share your story with us today, and let us help you discover the wonders of Egypt with confidence and care."
   },
   "newsletter": {
     "label": "Our Newsletter",
     "title": "Keep In Touch",
-    "description": "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum.",
+    "description": "Subscribe to receive exclusive offers, travel inspiration, and insider tips for exploring Egypt, delivered straight to your inbox.",
     "namePlaceholder": "Name",
     "emailPlaceholder": "Email Address",
     "subscribeButton": "SUBSCRIBE",
@@ -150,6 +150,9 @@
   },
   "contactInfo": {
     "visitUs": "VISIT US",
+    "addressLine1": "Bank District, El Kawther Area,",
+    "addressLine2": "Airport Road, Building No. 25, 3rd",
+    "addressLine3": "Floor, Hurghada, Red Sea, Egypt",
     "callUs": "Call Us",
     "emailUs": "EMAIL US",
     "address1": "1290 Stiven Street",
@@ -190,8 +193,8 @@
   },
   "contact": {
     "title": "Get In Touch",
-    "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit laborum.",
-    "subText": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisl ut aliquip. Nemo enim ipsam voluptatem quia voluptas",
+    "description": "We're here to help you plan your perfect Egyptian journey.",
+        "subText": "Have a question about our tours, bookings, or custom itineraries? Send us a message and our travel specialists will get back to you as soon as possible with personalized guidance.",
     "namePlaceholder": "Name",
     "emailPlaceholder": "Email Address",
     "phonePlaceholder": "Phone",

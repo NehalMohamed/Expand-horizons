@@ -13,8 +13,9 @@ const ContactInfo = () => {
       icon: 'images/location.png',
       title: t('contactInfo.visitUs'),
       info: [
-        t('contactInfo.address1'),
-        t('contactInfo.address2')
+        t('contactInfo.addressLine1'),
+        t('contactInfo.addressLine2'),
+        t('contactInfo.addressLine3')
       ]
     },
     {
@@ -22,8 +23,7 @@ const ContactInfo = () => {
       icon: 'images/call.png',
       title: t('contactInfo.callUs'),
       info: [
-        t('contactInfo.phone1'),
-        t('contactInfo.phone2')
+        '+20 103 440 3755'
       ]
     },
     {
@@ -31,8 +31,7 @@ const ContactInfo = () => {
       icon: 'images/mail.png',
       title: t('contactInfo.emailUs'),
       info: [
-        t('contactInfo.email1'),
-        t('contactInfo.email2')
+        'Info@expand-horizons.de'
       ]
     }
   ];

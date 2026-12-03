@@ -64,6 +64,9 @@ const CarCategoriesPage = ({ goToNextStep }) => {
                           alt={category.category_name}
                           className="category-image"
                           loading="lazy"
+                          draggable={false}
+                          onContextMenu={(e) => e.preventDefault()}
+                          onDragStart={(e) => e.preventDefault()}
                         />
                         <div className="card-overlay">
                           <span className="card-badge">

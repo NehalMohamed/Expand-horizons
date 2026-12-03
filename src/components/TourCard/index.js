@@ -84,6 +84,9 @@ const TourCard = ({ trip }) => {
         alt={trip?.trip_name} 
         loading="lazy" 
         decoding="async" 
+        draggable={false}
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
         />
         <button
           className={`wishlist-heart ${trip?.isfavourite ? "liked" : ""}`}

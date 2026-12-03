@@ -132,15 +132,15 @@
   },
   "testimonial": {
     "title": "Мы рады слышать вас",
-    "subtitle": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit laborum.",
-    "content1": "Nunc cursus in tellus quis luctus. Pellentesque sapien lacus, facilisis non purus quis, placerat gravida lorem. Sed feugiat tortor eu enim dapibus dictum. Praesent non dolor efficitur, lacinia dui volutpat, elementum lacus. Praesent sit amet risus semper, iaculis enim in, bibendum nibh.",
-    "content2": "Maecenas quis venenatis ipsum, id hendrerit ligula. Donec a sem ut erat molestie feugiat ac ut elit. Proin consectetur nulla et ex molestie, quis semper nibh dignissim. Aliquam euismod lacus et sem tincidunt, at porta quam molestie. Sed blandit nibh leo, vel congue odio aliquam non. Etiam scelerisque a odio sed euismod. Proin eget elementum ipsum. Nam et viverra tortor. Mauris tempor nibh odio, id blandit arcu blandit et. Nunc vel dolor porttitor, cursus tortor id, accumsan felis.",
-    "content3": "Aenean ornare metus purus, porta pretium felis pretium sed. Proin placerat tortor a mauris volutpat lacinia. Etiam condimentum vehicula vehicula."
+    "subtitle": "Ваши отзывы помогают нам создавать незабываемые путешествия.",
+    "content1": "В Expand Horizons мы ценим впечатления каждого путешественника. Планируете ли вы первую поездку в Египет или возвращаетесь за новыми приключениями, мы будем рады услышать ваши мнения, вопросы и предложения.",
+    "content2": "Ваши замечания помогают нам совершенствовать туры, повышать качество сервиса и создавать впечатления, превосходящие ожидания. Наша команда внимательно изучает каждое сообщение и стремится отвечать быстро и лично.",
+    "content3": "Поделитесь с нами своей историей уже сегодня, и мы поможем вам открыть чудеса Египта с уверенностью и заботой."
   },
   "newsletter": {
     "label": "Наша рассылка",
     "title": "Оставайтесь на связи",
-    "description": "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum.",
+    "description": "Подпишитесь, чтобы получать эксклюзивные предложения, идеи для путешествий и советы экспертов по Египту прямо на вашу почту.",
     "namePlaceholder": "Имя",
     "emailPlaceholder": "Адрес электронной почты",
     "subscribeButton": "ПОДПИСАТЬСЯ",
@@ -150,6 +150,9 @@
   },
   "contactInfo": {
     "visitUs": "ПОСЕТИТЕ НАС",
+    "addressLine1": "Банковский квартал, район Эль-Каусар,",
+    "addressLine2": "Аэропортовское шоссе, здание № 25,",
+    "addressLine3": "3-й этаж, Хургада, Красное море, Египет",
     "callUs": "Позвоните нам",
     "emailUs": "НАПИШИТЕ НАМ",
     "address1": "1290 Stiven Street",
@@ -190,8 +193,8 @@
   },
   "contact": {
     "title": "Свяжитесь с нами",
-    "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit laborum.",
-    "subText": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisl ut aliquip. Nemo enim ipsam voluptatem quia voluptas",
+    "description": "Мы поможем вам спланировать идеальное путешествие по Египту.",
+        "subText": "Есть вопрос о наших турах, бронировании или индивидуальном маршруте? Напишите нам, и наши специалисты по путешествиям свяжутся с вами в ближайшее время и дадут персональные рекомендации.",
     "namePlaceholder": "Имя",
     "emailPlaceholder": "Адрес электронной почты",
     "phonePlaceholder": "Телефон",

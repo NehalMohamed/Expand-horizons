@@ -158,6 +158,9 @@ const Gallery = ({ tripData , refreshTripDetails }) => {
               src={images[0].img_path} 
               alt={images[0].img_name}
               onClick={() => openLightbox(0)}
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
               loading="lazy" 
               decoding="async" 
             />
@@ -168,6 +171,9 @@ const Gallery = ({ tripData , refreshTripDetails }) => {
               src={images[1].img_path} 
               alt={images[1].img_name}
               onClick={() => openLightbox(1)}
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
               loading="lazy" 
               decoding="async" 
             />
@@ -181,6 +187,9 @@ const Gallery = ({ tripData , refreshTripDetails }) => {
                   src={image.img_path} 
                   alt={image.img_name}
                   onClick={() => openLightbox(index + 2)}
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                  onDragStart={(e) => e.preventDefault()}
                   loading="lazy" 
                   decoding="async" 
                 />
@@ -197,6 +206,10 @@ const Gallery = ({ tripData , refreshTripDetails }) => {
 
         {/* React Image Lightbox */}
         {isOpen && hasImages && (
+          <div
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+          >
           <Lightbox
             mainSrc={images[photoIndex].img_path}
             nextSrc={images[(photoIndex + 1) % images.length]?.img_path}
@@ -216,6 +229,7 @@ const Gallery = ({ tripData , refreshTripDetails }) => {
               }
             }}
           />
+          </div>
         )}
       </Container>
     </div>

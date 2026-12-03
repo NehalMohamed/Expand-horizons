@@ -138,6 +138,9 @@ const BookingCard = ({ booking, onCancelBooking }) => {
                     className="booking-image"
                     loading="lazy" 
                     decoding="async" 
+                    draggable={false}
+                    onContextMenu={(e) => e.preventDefault()}
+                    onDragStart={(e) => e.preventDefault()}
                 />
                 <div className="booking-badge">
                     {t('wishlist.saved')} {booking.booking_datestr}

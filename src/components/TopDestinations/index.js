@@ -198,6 +198,9 @@ const TopDestinations = () => {
               onError={() => handleImageError(destination.destination_id)}
               loading="lazy"
               decoding="async"
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
             />
           )}
           <div className="card-overlay">
@@ -237,6 +240,9 @@ const TopDestinations = () => {
             onError={() => handleImageError(destination.destination_id)}
             loading="lazy"
             decoding="async"
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
           />
         )}
         <div className="card-overlay">

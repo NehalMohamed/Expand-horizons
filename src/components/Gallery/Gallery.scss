@@ -274,3 +274,10 @@
     }
   }
 }
+
+.ril-image-current,
+.ril-image-next,
+.ril-image-prev {
+  -webkit-user-drag: none;
+  user-select: none;
+}

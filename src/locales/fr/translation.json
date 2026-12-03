@@ -132,15 +132,15 @@
   },
   "testimonial": {
     "title": "Nous aimons avoir de vos nouvelles",
-    "subtitle": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit laborum.",
-    "content1": "Nunc cursus in tellus quis luctus. Pellentesque sapien lacus, facilisis non purus quis, placerat gravida lorem. Sed feugiat tortor eu enim dapibus dictum. Praesent non dolor efficitur, lacinia dui volutpat, elementum lacus. Praesent sit amet risus semper, iaculis enim in, bibendum nibh.",
-    "content2": "Maecenas quis venenatis ipsum, id hendrerit ligula. Donec a sem ut erat molestie feugiat ac ut elit. Proin consectetur nulla et ex molestie, quis semper nibh dignissim. Aliquam euismod lacus et sem tincidunt, at porta quam molestie. Sed blandit nibh leo, vel congue odio aliquam non. Etiam scelerisque a odio sed euismod. Proin eget elementum ipsum. Nam et viverra tortor. Mauris tempor nibh odio, id blandit arcu blandit et. Nunc vel dolor porttitor, cursus tortor id, accumsan felis.",
-    "content3": "Aenean ornare metus purus, porta pretium felis pretium sed. Proin placerat tortor a mauris volutpat lacinia. Etiam condimentum vehicula vehicula."
+    "subtitle": "Vos retours nous aident à créer des voyages inoubliables.",
+    "content1": "Chez Expand Horizons, l'expérience de chaque voyageur compte pour nous. Que vous prépariez votre premier voyage en Égypte ou que vous reveniez pour une nouvelle aventure, nous serons ravis de connaître vos avis, questions et suggestions.",
+    "content2": "Vos remarques nous aident à améliorer nos circuits, à perfectionner notre service et à créer des expériences qui dépassent vos attentes. Notre équipe dédiée lit attentivement chaque message et s'engage à vous répondre rapidement et personnellement.",
+    "content3": "Partagez votre histoire avec nous dès aujourd'hui et laissez-nous vous aider à découvrir les merveilles de l'Égypte en toute confiance et sérénité."
   },
   "newsletter": {
     "label": "Notre newsletter",
     "title": "Restons en contact",
-    "description": "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum.",
+    "description": "Abonnez-vous pour recevoir des offres exclusives, des idées de voyage et des conseils d'initiés pour explorer l'Égypte, directement dans votre boîte de réception.",
     "namePlaceholder": "Nom",
     "emailPlaceholder": "Adresse e-mail",
     "subscribeButton": "S'ABONNER",
@@ -150,6 +150,9 @@
   },
   "contactInfo": {
     "visitUs": "VENEZ NOUS VOIR",
+    "addressLine1": "Quartier des Banques, zone d'El Kawther,",
+    "addressLine2": "Route de l'Aéroport, Bâtiment n° 25, 3e",
+    "addressLine3": "étage, Hurghada, Mer Rouge, Égypte",
     "callUs": "Appelez-nous",
     "emailUs": "ÉCRIVEZ-NOUS",
     "address1": "1290 Stiven Street",
@@ -190,8 +193,8 @@
   },
   "contact": {
     "title": "Contactez-nous",
-    "description": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit laborum.",
-    "subText": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisl ut aliquip. Nemo enim ipsam voluptatem quia voluptas",
+    "description": "Nous sommes là pour vous aider à organiser votre voyage idéal en Égypte.",
+        "subText": "Une question sur nos circuits, vos réservations ou un itinéraire sur mesure ? Envoyez-nous un message et nos spécialistes du voyage vous répondront dans les meilleurs délais avec des conseils personnalisés.",
     "namePlaceholder": "Nom",
     "emailPlaceholder": "Adresse e-mail",
     "phonePlaceholder": "Téléphone",
