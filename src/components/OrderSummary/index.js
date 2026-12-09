@@ -21,7 +21,7 @@ import PopUp from '../Shared/popup/PopUp';
 import { getCompanyCurrencyCode, getCurrencySymbol } from '../../utils/companyCurrency';
 
 // Component: renders order summary UI and related interactions.
-const OrderSummary = ({ availabilityData }) => {
+const OrderSummary = ({ availabilityData, preview }) => {
     const [showGiftCode, setShowGiftCode] = useState(false);
     const [giftCode, setGiftCode] = useState('');
     const { t } = useTranslation();
@@ -180,6 +180,43 @@ const OrderSummary = ({ availabilityData }) => {
 
     if (loading) {
         return <LoadingPage />;
+    }
+
+    if (!summaryData && preview) {
+        const { trip, booking } = preview;
+        let pax = `${booking.total_pax || 0} ${t('bookings.adults')}`;
+        if (booking.child_num > 0) {
+            pax += `, ${booking.child_num} ${t('bookings.children')}`;
+        }
+        return (
+            <div className="order-summary-card">
+                <div className="order-header">
+                    <h3>{t('bookings.orderSummary.title')}</h3>
+                </div>
+                <div className="order-summary-content">
+                    {(trip.default_img || trip.img_path) && (
+                        <div className="summary-image">
+                            <img src={trip.default_img || trip.img_path} alt={trip.trip_name} />
+                        </div>
+                    )}
+                    <div className="summary-content">
+                        <h4 className="summary-title">{trip.trip_name}</h4>
+                        <div className="summary-details">
+                            <div className="detail-item">
+                                <FaCalendarAlt className="detail-icon" />
+                                <p className="detail-text">
+                                    <strong>{t('bookings.tripDate')}:</strong> {booking.trip_dateStr}
+                                </p>
+                            </div>
+                            <div className="detail-item">
+                                <FaUsers className="detail-icon" />
+                                <p className="detail-text">{pax}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
     }
 
     if (!summaryData) {

@@ -45,7 +45,7 @@ const ProfileDropdown = () => {
                         <div className="dropdown-header px-3">
                             <small>{t('main_navbar.Welcome')}</small>
                             <br />
-                            <strong>{user.firstName+' '+user.lastName}</strong>
+                            <strong>{[user.firstName, user.lastName].filter(Boolean).join(' ') || user.email}</strong>
                         </div>
                         <Dropdown.Divider />
                         <Dropdown.Item href="/profile">

@@ -273,7 +273,7 @@ const PickupStep = ({ onNext, tripData, availabilityData , childAges }) => {
                 {/* Next Button */}
                 <div className="next-button-section">
                     <button className="next-btn" onClick={handleNext} disabled={isProcessingExtras}>
-                        {tripData?.trip_type == 3?t('bookings.pickup.nextBtnAgree'):t('bookings.pickup.nextBtn')}
+                        {tripData?.trip_category == 3?t('bookings.pickup.nextBtnAgree'):t('bookings.pickup.nextBtn')}
                     </button>
                 </div>
             </div>

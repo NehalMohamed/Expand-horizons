@@ -3,12 +3,17 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaCheck } from 'react-icons/fa';
 
-const StepIndicator = ({ currentStep, totalSteps = 4, tripType = 1 }) => {
+const StepIndicator = ({ currentStep, totalSteps = 4, tripCategory = 1, showAccountStep = false }) => {
   const { t } = useTranslation();
 
-   // Define steps based on trip type
+   // Define steps based on trip category
   const getStepLabels = () => {
-    if (tripType === 3) { // Diving
+    const labels = getBaseStepLabels();
+    return showAccountStep ? [t('bookings.steps.account'), ...labels] : labels;
+  };
+
+  const getBaseStepLabels = () => {
+    if (tripCategory === 3) { // Diving
       return [
         t('bookings.steps.pickup'),
         t('bookings.steps.agreement'),

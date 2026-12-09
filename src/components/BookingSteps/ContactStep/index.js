@@ -7,7 +7,7 @@ import PhoneInput from 'react-phone-number-input';
 import { useDispatch, useSelector } from 'react-redux';
 import { checkAvailability } from '../../../redux/Slices/bookingSlice';
 import { confirmBooking } from '../../../redux/Slices/confirmSlice';
-import { fetchProfile } from '../../../redux/Slices/profileSlice';
+import { fetchProfile, fetchBookingContactInfo } from '../../../redux/Slices/profileSlice';
 import BookingModal from '../../Shared/BookingModal';
 import PopUp from '../../Shared/popup/PopUp';
 import LoadingPage from '../../Loader/LoadingPage';
@@ -19,14 +19,14 @@ const ContactStep = ({ onNext, tripData, availabilityData, childAges}) => {
     const navigate = useNavigate();
     const user = JSON.parse(localStorage.getItem("user"));
 
-    const { profileData, loading: profileLoading } = useSelector((state) => state.profile);
+    const { profileData, bookingContactInfo, loading: profileLoading } = useSelector((state) => state.profile);
     const currentLang = useSelector((state) => state.language.currentLang) || "en";
     const { summaryData } = useSelector((state) => state.bookingSummary);
     const { loading: bookingLoading, error: bookingError } = useSelector((state) => state.booking);
     const { loading: extrasLoading, error: extrasError } = useSelector((state) => state.extras);
     const { loading: confirmLoading, error: confirmError, success: confirmSuccess, confirmed } = useSelector((state) => state.confirmBooking);
 
-    const fullName = user?.firstName + ' ' + user?.lastName;
+    const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ');
     const userEmail = user?.email;
     const userPhone = user?.phoneNumber;
 
@@ -43,17 +43,30 @@ const ContactStep = ({ onNext, tripData, availabilityData, childAges}) => {
     const [popupMessage, setPopupMessage] = useState('');
     const [popupType, setPopupType] = useState('alert');
 
-    // Fetch profile data on component mount
+    // Fetch profile data and the contact data saved from the previous booking
         useEffect(() => {
-            dispatch(fetchProfile()).unwrap();
+            dispatch(fetchProfile());
+            dispatch(fetchBookingContactInfo());
         }, [dispatch]);
+
+        // Prefill the form from the previous booking's contact data
+        useEffect(() => {
+            if (bookingContactInfo) {
+                setContactInfo(prev => ({
+                    fullName: bookingContactInfo.client_name || prev.fullName,
+                    email: bookingContactInfo.client_email || prev.email,
+                    phone: bookingContactInfo.client_phone || prev.phone,
+                    nationality: bookingContactInfo.client_nationality || prev.nationality
+                }));
+            }
+        }, [bookingContactInfo]);
     
-        // Update nationality when profile data is loaded
+        // Update nationality from the profile only if it is still empty
         useEffect(() => {
             if (profileData?.nation) {
                 setContactInfo(prev => ({
                     ...prev,
-                    nationality: profileData.nation
+                    nationality: prev.nationality || profileData.nation
                 }));
             }
         }, [profileData]);

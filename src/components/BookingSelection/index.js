@@ -294,7 +294,11 @@ const BookingSelection = ({ tripData }) => {
     // Creates booking draft and navigates to checkout with API response.
     const handleContinueBooking = async () => {
         if (!validateInputs()) return;
+        await createBooking();
+    };
 
+    // Creates the booking draft (or hands it to checkout when there is no session).
+    const createBooking = async () => {
        const formattedDateTime = formatDateTimeForAPI(selectedDateTime);
        const formattedReturnDateTime = isTwoWayTransferType && isTwoWay ? formatDateTimeForAPI(selectedReturnDateTime) : null;
 
@@ -341,6 +345,19 @@ const BookingSelection = ({ tripData }) => {
         };
 
         try {
+            // No session: let the checkout's first step create the guest, then the draft.
+            if (!user?.accessToken) {
+                navigate("/checkout", {
+                    state: {
+                        trip: tripData,
+                        childAges: numericChildAges,
+                        pendingBooking: bookingData,
+                        returnPath: window.location.pathname
+                    }
+                });
+                return;
+            }
+
             // Create booking record, then continue checkout flow.
             const result = await dispatch(checkAvailability(bookingData)).unwrap();
 

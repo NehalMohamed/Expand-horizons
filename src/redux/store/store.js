@@ -21,6 +21,7 @@ import contactReducer from "../Slices/contactSlice";
 import NewsletterReducer from "../Slices/newsletterSlice";
 import tripFiltersReducer from "../Slices/tripFiltersSlice";
 import transferCategoriesReducer from "../Slices/transferCategoriesSlice";
+import guestReducer from "../Slices/guestSlice";
 export const store = configureStore({
   reducer: {
     tours: toursReducer,
@@ -44,6 +45,7 @@ export const store = configureStore({
     newsletter: NewsletterReducer,
     tripFilters: tripFiltersReducer,
     transferCategories: transferCategoriesReducer,
+    guest: guestReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(authMiddleware),

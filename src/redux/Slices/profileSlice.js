@@ -35,6 +35,19 @@ export const fetchProfile = createAsyncThunk(
   }
 );
 
+// Async thunk: fetches the saved contact data from the user's previous booking.
+export const fetchBookingContactInfo = createAsyncThunk(
+  "profile/fetchBookingContactInfo",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.post(BOOKING_URL + "/GetBookingContactInfo");
+      return response.data || {};
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.errors || error.message);
+    }
+  }
+);
+
 // Async thunk to save profile data
 export const saveProfile = createAsyncThunk(
   "profile/saveProfile",
@@ -199,6 +212,7 @@ const profileSlice = createSlice({
   name: "profile",
   initialState: {
     profileData: {},
+    bookingContactInfo: null,
     profileImage: null,
     Notifications: [],
     loading: false,
@@ -233,6 +247,10 @@ const profileSlice = createSlice({
         state.loading = false;
         state.error = true;
         state.message = action.payload;
+      })
+
+      .addCase(fetchBookingContactInfo.fulfilled, (state, action) => {
+        state.bookingContactInfo = action.payload;
       })
 
       // Save Profile cases

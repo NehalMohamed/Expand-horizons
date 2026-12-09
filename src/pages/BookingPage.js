@@ -11,6 +11,9 @@ import AgreementStep from '../components/BookingSteps/AgreementStep';
 import ContactStep from '../components/BookingSteps/ContactStep';
 import PaymentStep from '../components/BookingSteps/PaymentStep';
 import { clearBookingSummary } from '../redux/Slices/bookingSummarySlice';
+import { checkAvailability, resetBookingOperation } from '../redux/Slices/bookingSlice';
+import GuestStep from '../components/BookingSteps/GuestStep';
+import PopUp from '../components/Shared/popup/PopUp';
 
 // Component entry point for checkout steps and shared booking state handoff.
 const BookingPage = () => {
@@ -22,12 +25,20 @@ const BookingPage = () => {
   const [tripData, setTripData] = useState(null);
   const [availabilityData, setAvailabilityData] = useState(null);
   const [childAges, setchildAges] = useState(null)
-  const [tripType, setTripType] = useState(1);
+  const [tripCategory, setTripCategory] = useState(1);
+  const [pendingBooking, setPendingBooking] = useState(null);
+  const [returnPath, setReturnPath] = useState('/');
+  const [bookingError, setBookingError] = useState('');
 
   useEffect(() => {
     if (state?.trip) {
       setTripData(state.trip);
-      setTripType(state.trip.trip_type || 1);
+      setTripCategory(state.trip.trip_category || 1);
+    }
+
+    if (state?.pendingBooking) {
+      setPendingBooking(state.pendingBooking);
+      setReturnPath(state.returnPath || '/');
     }
 
     if (state?.availabilityData) {
@@ -46,9 +57,23 @@ const BookingPage = () => {
     };
   }, [state, dispatch]);
 
+  // After the guest is created, create the booking draft with the guest as client.
+  const handleGuestReady = async () => {
+    const guest = JSON.parse(localStorage.getItem('user'));
+    try {
+      const result = await dispatch(
+        checkAvailability({ ...pendingBooking, client_id: guest?.id })
+      ).unwrap();
+      setAvailabilityData(result);
+      dispatch(resetBookingOperation());
+    } catch (err) {
+      setBookingError(typeof err === 'string' ? err : err?.message || 'Error');
+    }
+  };
+
   // Advances the local step index while respecting trip-type step count.
   const handleNextStep = () => {
-    const maxSteps = tripType === 3 ? 4 : 3;
+    const maxSteps = tripCategory === 3 ? 4 : 3;
 
     if (currentStep < maxSteps) {
       setCurrentStep(currentStep + 1);
@@ -58,9 +83,14 @@ const BookingPage = () => {
   // Maps the current step to the correct component; non-diving trips skip
   // agreement and jump directly to contact/payment flow.
   const renderCurrentStep = () => {
+    // Visitors without a session start with the guest/login step.
+    if (pendingBooking && !availabilityData) {
+      return <GuestStep onGuestReady={handleGuestReady} returnPath={returnPath} />;
+    }
+
     let adjustedStep = currentStep;
 
-    if (tripType !== 3 && currentStep > 1) {
+    if (tripCategory !== 3 && currentStep > 1) {
       // For non-diving trips, skip the agreement step
       adjustedStep = currentStep + 1;
     }
@@ -76,7 +106,7 @@ const BookingPage = () => {
           />
         );
       case 2:
-        if (tripType === 3) {
+        if (tripCategory === 3) {
           return (
             <AgreementStep
               onNext={handleNextStep}
@@ -95,7 +125,7 @@ const BookingPage = () => {
           );
         }
       case 3:
-        if (tripType === 3) {
+        if (tripCategory === 3) {
           return (
             <ContactStep
               onNext={handleNextStep}
@@ -123,7 +153,11 @@ const BookingPage = () => {
   return (
     <div className="booking-page">
       <Container>
-        <StepIndicator currentStep={currentStep} tripType={tripType} />
+        <StepIndicator
+          currentStep={currentStep + (pendingBooking ? (availabilityData ? 1 : 0) : 0)}
+          tripCategory={tripCategory}
+          showAccountStep={!!pendingBooking}
+        />
 
         <Row>
           <Col lg={7}>
@@ -135,10 +169,19 @@ const BookingPage = () => {
           <Col lg={5}>
             <OrderSummary
               availabilityData={availabilityData}
+              preview={pendingBooking && tripData ? { trip: tripData, booking: pendingBooking } : null}
             />
           </Col>
         </Row>
       </Container>
+      {bookingError && (
+        <PopUp
+          show={!!bookingError}
+          closeAlert={() => setBookingError('')}
+          msg={bookingError}
+          type="error"
+        />
+      )}
     </div>
   );
 };
