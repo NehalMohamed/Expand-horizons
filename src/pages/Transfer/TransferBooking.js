@@ -5,12 +5,17 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import CarCategoriesPage from "../../components/CarCategories/CarCategories";
 import BookingMapPage from "./MapPage/BookingMapPage";
+import GuestStep from "../../components/BookingSteps/GuestStep";
 import TransferContactStep from "../../components/BookingSteps/TransferContactStep";
 
 function TransferBooking() {
   const [active, setActive] = useState(1);
   const [formLength, setFormLength] = useState(3);
   const [mapData, setMapData] = useState(null);
+  // Visitors without a session get the guest/login step before contact details.
+  const [hasSession, setHasSession] = useState(
+    () => !!JSON.parse(localStorage.getItem("user") || "null")?.accessToken,
+  );
   const { t } = useTranslation();
   const navigate = useNavigate();
   const SaveBooking = () => {};
@@ -31,7 +36,14 @@ function TransferBooking() {
             />
           </Step>
           <Step>
-            <TransferContactStep MapData={mapData} />
+            {hasSession ? (
+              <TransferContactStep MapData={mapData} />
+            ) : (
+              <GuestStep
+                onGuestReady={() => setHasSession(true)}
+                returnPath="/transfers/TransferBooking"
+              />
+            )}
           </Step>
         </MultiStepForm>
         {/* <div className="steps_btns">

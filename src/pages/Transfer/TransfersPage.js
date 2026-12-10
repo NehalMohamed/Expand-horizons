@@ -78,12 +78,7 @@ function TransfersPage() {
     };
   }, []); // Re-run effect when route changes
   const goToTransferBooking = () => {
-    console.log("user ", user);
-    if (user && user.accessToken) {
-      navigate("/transfers/TransferBooking");
-    } else {
-      navigate("/signUp");
-    }
+    navigate("/transfers/TransferBooking");
   };
   return (
     <section className="transfer_section">
