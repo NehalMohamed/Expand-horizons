@@ -59,6 +59,7 @@ const guestSlice = createSlice({
         const user = action.payload?.user;
         localStorage.setItem("token", user?.accessToken);
         localStorage.setItem("user", JSON.stringify(user));
+        localStorage.setItem("isGuest", "true");
       })
       .addCase(registerGuest.rejected, (state, action) => {
         state.loading = false;

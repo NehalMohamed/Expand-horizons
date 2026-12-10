@@ -12,7 +12,7 @@ import LoadingPage from "../../Loader/LoadingPage";
 const GuestStep = ({ onGuestReady, returnPath }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { loading, error, requireLogin } = useSelector((state) => state.guest);
+  const { loading, error } = useSelector((state) => state.guest);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
   const [showPopup, setShowPopup] = useState(false);
@@ -42,11 +42,7 @@ const GuestStep = ({ onGuestReady, returnPath }) => {
 
   const closePopup = () => {
     setShowPopup(false);
-    if (requireLogin) {
-      goToLogin();
-    } else {
-      dispatch(resetGuestState());
-    }
+    dispatch(resetGuestState());
   };
 
   return (

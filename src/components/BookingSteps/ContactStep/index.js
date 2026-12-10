@@ -174,6 +174,11 @@ const ContactStep = ({ onNext, tripData, availabilityData, childAges}) => {
             const result = await dispatch(confirmBooking(confirmData)).unwrap();
 
             if (result === true) {
+                if (localStorage.getItem("isGuest") === "true") {
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+                    localStorage.removeItem("isGuest");
+                }
                 setShowBookingModal(true);
             }
 
