@@ -27,6 +27,29 @@ const getNonAuthHeaders = () => {
   };
 };
 
+// Async thunk: fetch trip prices details performs the API request for this slice.
+export const fetchTripPricesDetails = createAsyncThunk(
+  "tripDetails/fetchTripPricesDetails",
+  async (trip_id, { rejectWithValue }) => {
+    try {
+      const response = await axios.post(
+        `${BASE_URL}/GetPricesDetails?currency_code=EUR&trip_id=${trip_id}`,
+        {},
+        getNonAuthHeaders(),
+      );
+
+      if (response.data.success === false) {
+        return rejectWithValue(
+          response.data.errors || "Failed to fetch trip prices details",
+        );
+      }
+
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.errors || error.message);
+    }
+  },
+);
 // Async thunk: fetchTripDetails performs the API request for this slice.
 export const fetchTripDetails = createAsyncThunk(
   "tripDetails/fetchTripDetails",
@@ -35,18 +58,20 @@ export const fetchTripDetails = createAsyncThunk(
       const response = await axios.post(
         `${BASE_URL}/GetTripDetails`,
         params,
-        getNonAuthHeaders()
+        getNonAuthHeaders(),
       );
-      
+
       if (response.data.success === false) {
-        return rejectWithValue(response.data.errors || "Failed to fetch trip details");
+        return rejectWithValue(
+          response.data.errors || "Failed to fetch trip details",
+        );
       }
-      
+
       return response.data;
     } catch (error) {
       return rejectWithValue(error.response?.data?.errors || error.message);
     }
-  }
+  },
 );
 
 // Slice definition: contains local reducers and async thunk state transitions.
@@ -57,8 +82,9 @@ const tripDetailsSlice = createSlice({
     loading: false,
     error: null,
     lastUpdated: null,
+    TripPricesData: [],
   },
-    // Synchronous reducers for direct state updates from UI actions.
+  // Synchronous reducers for direct state updates from UI actions.
   reducers: {
     clearTripDetails: (state) => {
       state.tripData = null;
@@ -89,6 +115,21 @@ const tripDetailsSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
         state.tripData = null;
+      })
+      .addCase(fetchTripPricesDetails.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchTripPricesDetails.fulfilled, (state, action) => {
+        state.loading = false;
+        state.TripPricesData = action.payload;
+        state.lastUpdated = new Date().toISOString();
+        state.error = null;
+      })
+      .addCase(fetchTripPricesDetails.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+        state.TripPricesData = null;
       });
   },
 });

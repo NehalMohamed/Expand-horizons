@@ -7,8 +7,8 @@
     padding: 20px 0;
 
     .section-title {
-      font-size:1.5rem;
-      color:$primary-color;
+      font-size: 1.5rem;
+      color: $primary-color;
       font-weight: 700;
       text-align: flex-start;
     }
@@ -19,8 +19,8 @@
 
       li {
         margin-bottom: 2px;
-        font-size:1.15rem;
-        color:$primary-color;
+        font-size: 1.15rem;
+        color: $primary-color;
       }
     }
 
@@ -34,16 +34,49 @@
     .price-title {
       font-size: 40px;
       font-weight: bold;
-      color:$primary-color;
+      color: $primary-color;
       margin-bottom: 15px;
     }
     button {
       border-radius: 30px;
       padding: 10px 30px;
       font-weight: 600;
-      color:$primary-color;
-      border-color:$secondary-color;
-      background-color:$secondary-color;
+      color: $primary-color;
+      border-color: $secondary-color;
+      background-color: $secondary-color;
+    }
+  }
+}
+
+.pricing-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  thead {
+    background-color: $primary-color;
+
+    th {
+      background-color: $primary-color;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 400;
+      padding: 12px;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    td {
+      padding: 12px 16px;
+      font-size: 15px;
+      vertical-align: middle;
+      color: #444;
+    }
+
+    tr:hover td {
+      background-color: #f5f9fc;
     }
   }
 }

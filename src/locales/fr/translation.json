@@ -200,7 +200,7 @@
   "contact": {
     "title": "Contactez-nous",
     "description": "Nous sommes là pour vous aider à organiser votre voyage idéal en Égypte.",
-        "subText": "Une question sur nos circuits, vos réservations ou un itinéraire sur mesure ? Envoyez-nous un message et nos spécialistes du voyage vous répondront dans les meilleurs délais avec des conseils personnalisés.",
+    "subText": "Une question sur nos circuits, vos réservations ou un itinéraire sur mesure ? Envoyez-nous un message et nos spécialistes du voyage vous répondront dans les meilleurs délais avec des conseils personnalisés.",
     "namePlaceholder": "Nom",
     "emailPlaceholder": "Adresse e-mail",
     "phonePlaceholder": "Téléphone",
@@ -277,7 +277,11 @@
     "priceFrom": "Prix",
     "bookNow": "Réserver",
     "notRated": "Pas encore noté",
-    "stars": "Étoile"
+    "stars": "Étoile",
+    "prices": "Prix",
+    "Title": "Titre",
+    "Price": "Prix",
+    "Notes": "Remarques"
   },
   "booking": {
     "returnDate": {

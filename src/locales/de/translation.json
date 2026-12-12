@@ -200,7 +200,7 @@
   "contact": {
     "title": "Kontakt Aufnehmen",
     "description": "Wir helfen Ihnen gerne bei der Planung Ihrer perfekten Reise durch Ägypten.",
-        "subText": "Haben Sie Fragen zu unseren Touren, Buchungen oder individuellen Reiserouten? Senden Sie uns eine Nachricht – unsere Reiseexperten melden sich so schnell wie möglich mit persönlicher Beratung bei Ihnen.",
+    "subText": "Haben Sie Fragen zu unseren Touren, Buchungen oder individuellen Reiserouten? Senden Sie uns eine Nachricht – unsere Reiseexperten melden sich so schnell wie möglich mit persönlicher Beratung bei Ihnen.",
     "namePlaceholder": "Name",
     "emailPlaceholder": "E-Mail-Adresse",
     "phonePlaceholder": "Ihre Telefonnummer",
@@ -277,7 +277,11 @@
     "priceFrom": "Preis",
     "bookNow": "Jetzt buchen",
     "notRated": "Noch nicht bewertet",
-    "stars": "Stern"
+    "stars": "Stern",
+    "prices": "Preise",
+    "Title": "Titel",
+    "Price": "Preis",
+    "Notes": "Hinweise"
   },
   "booking": {
     "returnDate": {
@@ -541,6 +545,5 @@
     "Duration": "Dauer",
     "Total": "Gesamtbetrag",
     "TwoWayTrip": "Hin- und Rückfahrt"
-  
-}
+  }
 }

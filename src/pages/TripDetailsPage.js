@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchTripDetails,
   clearTripDetails,
+  fetchTripPricesDetails,
 } from "../redux/Slices/tripDetailsSlice";
 import Gallery from "../components/Gallery";
 import BookingInfo from "../components/BookingInfo";
@@ -26,11 +27,12 @@ const TripDetailsPage = () => {
   const [popupMessage, setPopupMessage] = useState("");
   const [popupType, setPopupType] = useState("error");
 
-  const { tripData, loading, error } = useSelector(
-    (state) => state.tripDetails
+  const { tripData, loading, error, TripPricesData } = useSelector(
+    (state) => state.tripDetails,
   );
 
-    const currentLang = useSelector((state) => state.language.currentLang) || "en";
+  const currentLang =
+    useSelector((state) => state.language.currentLang) || "en";
 
   const [user, setUser] = useState({});
   const [tripState, setTripState] = useState(null);
@@ -40,29 +42,30 @@ const TripDetailsPage = () => {
     setUser(userData);
   }, []);
 
-    // Store location state in localStorage when component mounts
-    useEffect(() => {
-      if (state) {
-        localStorage.setItem("tripDetailsState", JSON.stringify(state));
-        setTripState(state);
-      } else {
-        const savedState = localStorage.getItem("tripDetailsState");
-        if (savedState) {
-          setTripState(JSON.parse(savedState));
-        }
+  // Store location state in localStorage when component mounts
+  useEffect(() => {
+    if (state) {
+      localStorage.setItem("tripDetailsState", JSON.stringify(state));
+
+      setTripState(state);
+    } else {
+      const savedState = localStorage.getItem("tripDetailsState");
+      if (savedState) {
+        setTripState(JSON.parse(savedState));
       }
-    }, [state]);
-  
-    // Clean up localStorage when component unmounts
-    useEffect(() => {
-      return () => {
-        localStorage.removeItem("tripDetailsState");
-      };
-    }, []);
-  
-    useEffect(() => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, [tripState]);
+    }
+  }, [state]);
+
+  // Clean up localStorage when component unmounts
+  useEffect(() => {
+    return () => {
+      localStorage.removeItem("tripDetailsState");
+    };
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [tripState]);
 
   useEffect(() => {
     if (error) {
@@ -74,7 +77,7 @@ const TripDetailsPage = () => {
 
   useEffect(() => {
     fetchTripDetailsData();
-
+    fetchTripPricesDetailsData();
     return () => {
       dispatch(clearTripDetails());
     };
@@ -85,7 +88,7 @@ const TripDetailsPage = () => {
     if (!tripState) return;
 
     const params = {
-      trip_id: tripState?.tripId, 
+      trip_id: tripState?.tripId,
       lang_code: currentLang,
       currency_code: getCompanyCurrencyCode(),
       client_id: user?.id || "",
@@ -95,9 +98,17 @@ const TripDetailsPage = () => {
     dispatch(fetchTripDetails(params));
   };
 
+  // Fetches trip prices details data and syncs local state.
+  const fetchTripPricesDetailsData = () => {
+    if (!tripState) return;
+
+    dispatch(fetchTripPricesDetails(tripState?.tripId));
+  };
+
   // Function to refresh trip details (call this after wishlist/review actions)
   const refreshTripDetails = () => {
     fetchTripDetailsData();
+    fetchTripPricesDetailsData();
   };
 
   return (
@@ -106,7 +117,7 @@ const TripDetailsPage = () => {
       <BookingInfo tripData={tripData} />
       <BookingSelection tripData={tripData} />
       <FlightItinerary tripData={tripData} />
-      <TourDetails tripData={tripData} />
+      <TourDetails tripData={tripData} TripPricesData={TripPricesData} />
       <Reviews tripData={tripData} refreshTripDetails={refreshTripDetails} />
       <CityCarousel />
 

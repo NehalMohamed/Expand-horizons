@@ -34,20 +34,39 @@ export const searchPlaces = async (query) => {
     maxLat: 27.5,
   };
 
+  // const response = await axios.get(
+  //   "https://api.openrouteservice.org/geocode/search",
+  //   {
+  //     params: {
+  //       api_key: API_KEY,
+  //       text: query,
+  //       "boundary.country": "EGY",
+  //       "boundary.rect": `${hurghadaBounds.minLon},${hurghadaBounds.minLat},${hurghadaBounds.maxLon},${hurghadaBounds.maxLat}`,
+  //     },
+  //   },
+  // );
   const response = await axios.get(
-    "https://api.openrouteservice.org/geocode/search",
+    "https://nominatim.openstreetmap.org/search",
     {
       params: {
-        api_key: API_KEY,
-        text: query,
-        "boundary.country": "EGY",
-        "boundary.rect": `${hurghadaBounds.minLon},${hurghadaBounds.minLat},${hurghadaBounds.maxLon},${hurghadaBounds.maxLat}`,
+        q: query,
+        format: "jsonv2",
+        addressdetails: 1,
+        limit: 10,
+        countrycodes: "eg",
+        viewbox: `${hurghadaBounds.minLon},${hurghadaBounds.maxLat},${hurghadaBounds.maxLon},${hurghadaBounds.minLat}`,
+        bounded: 1,
+      },
+      headers: {
+        Accept: "application/json",
       },
     },
   );
-
-  const apiResults = (response.data.features || []).filter((feature) => {
-    const [lon, lat] = feature.geometry.coordinates;
+  console.log("data ", response.data);
+  // const apiResults = (response.data.features || []).filter((feature) => {
+  const apiResults = (response?.data || []).filter((feature) => {
+    // const [lon, lat] = feature.geometry.coordinates;
+    const [lon, lat] = feature?.lon && feature?.lat ? [feature.lon, feature.lat] : [null, null];
     // Limit geocoding suggestions to configured service area.
     return (
       lon >= hurghadaBounds.minLon &&
@@ -72,18 +91,34 @@ export const reverseGeocode = async (lat, lng) => {
     throw new Error("Missing REACT_APP_ORS_API_KEY");
   }
 
+  // const response = await axios.get(
+  //   "https://api.openrouteservice.org/geocode/reverse",
+  //   {
+  //     params: {
+  //       api_key: API_KEY,
+  //       "point.lat": lat,
+  //       "point.lon": lng,
+  //     },
+  //   },
+  // );
   const response = await axios.get(
-    "https://api.openrouteservice.org/geocode/reverse",
+    "https://nominatim.openstreetmap.org/reverse",
     {
       params: {
-        api_key: API_KEY,
-        "point.lat": lat,
-        "point.lon": lng,
+        format: "jsonv2",
+        lat: lat,
+        lon: lng,
+        zoom: 18,
+        addressdetails: 1,
+      },
+      headers: {
+        Accept: "application/json",
       },
     },
   );
-
-  return response.data.features[0];
+  console.log("data reve ", response.data);
+  return response.data;
+  // return response.data.features[0];
 };
 
 export const getCurrentLocation = async () => {
@@ -100,22 +135,31 @@ export const getCurrentLocation = async () => {
           const longitude = position.coords.longitude;
 
           // Reverse Geocoding using OpenRouteService
+          // const response = await fetch(
+          //   `https://api.openrouteservice.org/geocode/reverse?point.lat=${latitude}&point.lon=${longitude}&size=1`,
+          //   {
+          //     headers: {
+          //       Authorization: API_KEY,
+          //     },
+          //   },
+          // );
+          // Reverse Geocoding using OpenStreetMap Nominatim
           const response = await fetch(
-            `https://api.openrouteservice.org/geocode/reverse?point.lat=${latitude}&point.lon=${longitude}&size=1`,
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`,
             {
               headers: {
-                Authorization: API_KEY,
+                Accept: "application/json",
               },
             },
           );
-
           if (!response.ok) {
-            throw new Error("Failed to get address from ORS");
+            throw new Error("Failed to get address from Nominatim");
           }
 
           const data = await response.json();
-
-          const address = data.features?.[0]?.properties?.label || "";
+          // console.log("data ", data);
+          // const address = data.features?.[0]?.properties?.label || "";
+          const address = data?.display_name || "";
 
           resolve({
             address: address,

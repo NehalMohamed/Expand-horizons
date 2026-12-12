@@ -27,7 +27,9 @@ const BookingMapPage = ({ goToNextStep }) => {
   const [duration, setDuration] = useState(null);
   const [isTwoWay, setIsTwoWay] = useState(false);
   const RATE_PER_KM = 1; // €1 per KM
-
+  const latitude = 26.75905;
+  const longitude = 33.92376;
+  const position = [latitude, longitude];
   const price = distance ? (distance * RATE_PER_KM).toFixed(2) : null;
 
   const totalPrice = isTwoWay ? (price * 2).toFixed(2) : price;
@@ -97,6 +99,7 @@ const BookingMapPage = ({ goToNextStep }) => {
     setPickup(cord);
     setPickupAddress(addr);
   };
+  console.log("BookingMapPage pickupTitle:", pickupAddress);
 
   return (
     <div className="bookmap-wrapper">

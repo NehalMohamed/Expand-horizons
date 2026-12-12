@@ -200,7 +200,7 @@
   "contact": {
     "title": "Get In Touch",
     "description": "We're here to help you plan your perfect Egyptian journey.",
-        "subText": "Have a question about our tours, bookings, or custom itineraries? Send us a message and our travel specialists will get back to you as soon as possible with personalized guidance.",
+    "subText": "Have a question about our tours, bookings, or custom itineraries? Send us a message and our travel specialists will get back to you as soon as possible with personalized guidance.",
     "namePlaceholder": "Name",
     "emailPlaceholder": "Email Address",
     "phonePlaceholder": "Phone",
@@ -277,7 +277,11 @@
     "priceFrom": "Price",
     "bookNow": "Book now",
     "notRated": "Not Rated Yet",
-    "stars": "Star"
+    "stars": "Star",
+    "prices": "Prices",
+    "Title":"Title",
+    "Price":"Price",
+    "Notes":"Notes"
   },
   "booking": {
     "returnDate": {

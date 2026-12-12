@@ -36,7 +36,7 @@ const LocationInput = ({ label, onSelect, defaultValue, placeholder }) => {
       setResults([]);
     }
   }, [debouncedQuery]);
-
+  console.log("results ", results);
   return (
     <div className="location-input">
       <div className="input-wrapper">
@@ -53,7 +53,7 @@ const LocationInput = ({ label, onSelect, defaultValue, placeholder }) => {
           }
         />
       </div>
-      {results.length > 0 && (
+      {/* {results.length > 0 && (
         <ul className="dropdown">
           {results.map((r, index) => {
             const isHotel = r.isPopular;
@@ -90,16 +90,48 @@ const LocationInput = ({ label, onSelect, defaultValue, placeholder }) => {
                 <span className="subtitle">
                   {isHotel ? r.address : r.properties.label}
                 </span>
+              </li>
+            );
+          })} */}
+      {results.length > 0 && (
+        <ul className="dropdown">
+          {results.map((r, index) => {
+            // const isHotel = r.isPopular;
+            const isHotel = r.type === "hotel" || r.type === "lodging";
+            return (
+              <li
+                key={isHotel ? r.id : index}
+                onClick={() => {
+                  // Normalizes both custom hotel items and API items to [lat, lon] + label.
+                  if (isHotel) {
+                    onSelect([r.lat, r.lon], r.name);
 
-                
+                    setQuery(r.name);
+                  } else {
+                    const lng = r.lon;
+                    const lat = r.lat;
+
+                    onSelect([parseFloat(lat), parseFloat(lng)], r.name);
+
+                    setQuery(r.name);
+                  }
+
+                  setSelected(true);
+                  setResults([]);
+                }}
+              >
+                <span className="title">
+                  {isHotel ? r.name : r.display_name}
+                </span>
+
+                <span className="subtitle">
+                  {isHotel ? r.name : r.display_name}
+                </span>
               </li>
             );
           })}
         </ul>
       )}
-      
-      
-      
     </div>
   );
 };
