@@ -27,20 +27,21 @@ const DivingDropdown = () => {
     }, [dispatch, currentLang]);
 
     // Event handler for location click.
-    const handleLocationClick = () => {
-        navigate('/diving/coming-soon');
-        //  navigate(`/diving/${route.toLowerCase().replace(/\s+/g, '-')}`, { 
-        //     state: { 
-        //         DestinationId: id,
-        //         tripType: tripType
-        //     } 
-        // });
+    const handleLocationClick = (route, id, tripType) => {
+        // navigate('/diving/coming-soon');
+        navigate(`/diving/${route.toLowerCase().replace(/\s+/g, '-')}`, { 
+            state: {
+                DestinationId: id,
+                tripType,
+                tripCategory
+            } 
+        });
     };
 
     // Event handler for main click.
     const handleMainClick = () => {
-        navigate('/diving/coming-soon');
-        //  navigate('/diving');
+        // navigate('/diving/coming-soon');
+         navigate('/diving');
     };
 
     return (

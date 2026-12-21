@@ -32,6 +32,7 @@ export const fetchFilterDestinations = createAsyncThunk(
   "tripFilters/fetchFilterDestinations",
   async (params, { rejectWithValue }) => {
     try {
+      console.log(params);
       const { data } = await axios.post(
         `${BASE_URL}/getDestinations`,
         {
@@ -39,7 +40,7 @@ export const fetchFilterDestinations = createAsyncThunk(
           currency_code: getCompanyCurrencyCode(),
           country_code: "",
           leaf: false,
-          trip_type: 1,
+          trip_type: params.trip_type || 1,
           parent_id: 0,
         },
         getNonAuthHeaders()

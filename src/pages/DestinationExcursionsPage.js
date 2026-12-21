@@ -1,12 +1,15 @@
 // Module overview: DestinationExcursionsPage feature logic and route-level wiring.
 import React, { useState, useEffect } from 'react';
 import { useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 import SliderSection from "../components/SliderSection";
 import ExcursionFilters from "../components/ExcursionFilters";
+import DivingFilters from "../components/DivingFilters";
 import DestinationExcursions from "../components/DestinationExcursions";
 
 // Component entry point for DestinationExcursionsPage.
 const DestinationExcursionsPage = () => {
+   const isDiving = useLocation().pathname.startsWith('/diving');
    const [filters, setFilters] = useState(null);
    const { destinationTrips: trips, loading } = useSelector((state) => state.trips);
 
@@ -27,7 +30,11 @@ const DestinationExcursionsPage = () => {
    <>
       <SliderSection />
       <div hidden={!showFilters}>
-         <ExcursionFilters onChange={setFilters} />
+         {isDiving ? (
+            <DivingFilters onChange={setFilters} />
+         ) : (
+            <ExcursionFilters onChange={setFilters} />
+         )}
       </div>
       <DestinationExcursions filters={filters} />
    </>

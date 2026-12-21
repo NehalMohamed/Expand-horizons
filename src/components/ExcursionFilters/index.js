@@ -6,7 +6,7 @@ import {
   fetchFilterDestinations,
 } from "../../redux/Slices/tripFiltersSlice";
 
-const MultiSelect = ({ id, label, options, selected, onChange, openId, setOpenId }) => {
+export const MultiSelect = ({ id, label, options, selected, onChange, openId, setOpenId }) => {
   const isOpen = openId === id;
   const toggle = (optId) =>
     onChange(selected.includes(optId) ? selected.filter((o) => o !== optId) : [...selected, optId]);
