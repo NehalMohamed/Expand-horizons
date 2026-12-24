@@ -115,9 +115,9 @@ const TripDetailsPage = () => {
     <>
       <Gallery tripData={tripData} refreshTripDetails={refreshTripDetails} />
       <BookingInfo tripData={tripData} />
-      <BookingSelection tripData={tripData} />
+      <BookingSelection tripData={tripData} TripPricesData={TripPricesData} />
       <FlightItinerary tripData={tripData} />
-      <TourDetails tripData={tripData} TripPricesData={TripPricesData} />
+      <TourDetails tripData={tripData} />
       <Reviews tripData={tripData} refreshTripDetails={refreshTripDetails} />
       <CityCarousel />
 

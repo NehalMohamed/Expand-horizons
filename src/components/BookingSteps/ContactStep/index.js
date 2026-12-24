@@ -159,6 +159,7 @@ const ContactStep = ({ onNext, tripData, availabilityData, childAges}) => {
                 trip_return_dateStr: summaryData?.trip_return_dateStr,
                 child_ages: summaryData?.child_ages,
                 pricing_type: summaryData?.pricing_type,
+                price_detail_id: summaryData?.price_detail_id || 0,
                 childAgesArr: childAges
             };
 

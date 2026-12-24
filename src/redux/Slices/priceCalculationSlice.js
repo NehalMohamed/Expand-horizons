@@ -28,14 +28,16 @@ export const calculateBookingPrice = createAsyncThunk(
 
     try {
       const response = await axios.post(
-        `${BASE_URL}/CalculateBookingPrice`,
+        `${BASE_URL}/CalculateBookingPriceSpecial`,
         calculationData,
         getNonAuthHeaders()
       );
 
       if (response.data.success === false) {
         return rejectWithValue(
-          response.data.errors || "Failed to calculate price"
+          response.data.message ||
+            response.data.errors ||
+            "Failed to calculate price"
         );
       }
 
@@ -44,10 +46,18 @@ export const calculateBookingPrice = createAsyncThunk(
 
       // Handle API error response format
       if (error.response?.data?.success === false) {
-        return rejectWithValue(error.response.data.errors || error.message);
+        return rejectWithValue(
+          error.response.data.message ||
+            error.response.data.errors ||
+            error.message
+        );
       }
 
-      return rejectWithValue(error.response?.data?.errors || error.message);
+      return rejectWithValue(
+        error.response?.data?.message ||
+          error.response?.data?.errors ||
+          error.message
+      );
     }
   }
 );

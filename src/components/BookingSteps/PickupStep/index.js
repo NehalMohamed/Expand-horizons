@@ -141,7 +141,8 @@ const PickupStep = ({ onNext, tripData, availabilityData , childAges }) => {
                         extra_lst: extrasList,
                         extra_obligatory: summaryData?.extras_obligatory,
                         childAges: childAges,
-                        is_two_way: summaryData?.is_two_way
+                        is_two_way: summaryData?.is_two_way,
+                        price_detail_id: summaryData?.price_detail_id || 0
                     };
 
                     // Dispatch price calculation
@@ -211,6 +212,7 @@ const PickupStep = ({ onNext, tripData, availabilityData , childAges }) => {
                 trip_return_dateStr: summaryData?.trip_return_datestr,
                 child_ages: summaryData?.child_ages,
                 pricing_type: summaryData?.pricing_type,
+                price_detail_id: summaryData?.price_detail_id || 0,
                 childAgesArr: childAges
             
             };

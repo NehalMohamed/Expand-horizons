@@ -533,3 +533,50 @@
     font-size: 13px;
   }
 }
+
+.booking-selection__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-selection__price-card {
+  background: white;
+  color: #000;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+
+  &--selected {
+    border: 3px solid #2f8fe0;
+    position: relative;
+
+    &::after {
+      content: "✓ Selected";
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: #2f8fe0;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+  }
+
+  &-title {
+    font-weight: 600;
+  }
+
+  &-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  &-notes {
+    font-size: 0.85rem;
+    color: #666;
+  }
+}

@@ -13,7 +13,7 @@ import LoadingPage from '../Loader/LoadingPage';
 import { getCompanyCurrencyCode, getCurrencySymbol } from '../../utils/companyCurrency';
 
 // Component: collects booking inputs, validates constraints, and starts checkout.
-const BookingSelection = ({ tripData }) => {
+const BookingSelection = ({ tripData, TripPricesData }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -39,6 +39,7 @@ const BookingSelection = ({ tripData }) => {
     const [selectedDateTime, setSelectedDateTime] = useState(null);
     const [selectedReturnDateTime, setSelectedReturnDateTime] = useState(null);
     const [isTwoWay, setIsTwoWay] = useState(false); // Checkbox state for two-way transfer
+    const [selectedPriceId, setSelectedPriceId] = useState(0);
     const [showParticipants, setShowParticipants] = useState(false);
     const [ageValidationErrors, setAgeValidationErrors] = useState([]);
     const companyCurrencyCode = getCompanyCurrencyCode();
@@ -80,7 +81,7 @@ const BookingSelection = ({ tripData }) => {
             setShowPriceBreakdown(false);
             dispatch(resetCalculation());
         }
-    }, [participants, selectedDateTime, isTwoWay, childAges]);
+    }, [participants, selectedDateTime, isTwoWay, childAges, selectedPriceId]);
 
     // Centralized handling for booking/price async outcomes.
     useEffect(() => {
@@ -281,7 +282,8 @@ const BookingSelection = ({ tripData }) => {
                 extra_lst: [],
                 extra_obligatory:[],
                 childAges: numericChildAges,
-                is_two_way: isTwoWayTransferType ? isTwoWay : false
+                is_two_way: isTwoWayTransferType ? isTwoWay : false,
+                price_detail_id: selectedPriceId || 0
             };
 
             await dispatch(calculateBookingPrice(calculationData)).unwrap();
@@ -341,6 +343,7 @@ const BookingSelection = ({ tripData }) => {
             is_two_way: isTwoWayTransferType ? isTwoWay : false,
             child_ages: tripData?.child_ages? tripData?.child_ages:null,
             pricing_type: tripData?.pricing_type_id,
+            price_detail_id: selectedPriceId || 0,
             childAgesArr: numericChildAges
         };
 
@@ -635,6 +638,30 @@ const BookingSelection = ({ tripData }) => {
                             {/* Language Selector */}
                         </Row>
 
+                        {TripPricesData?.length > 0 && (
+                            <Row className="mb-3">
+                                <Col>
+                                    <div className="booking-selection__prices">
+                                        {TripPricesData.map((item) => {
+                                            const isSelected = selectedPriceId === item.id;
+                                            return (
+                                                <div
+                                                    key={item.id}
+                                                    role="button"
+                                                    className={`booking-selection__price-card ${isSelected ? 'booking-selection__price-card--selected' : ''}`}
+                                                    onClick={() => setSelectedPriceId(isSelected ? 0 : item.id)}
+                                                >
+                                                    <div className="booking-selection__price-card-title">{item.title}</div>
+                                                    <div className="booking-selection__price-card-price">{item.price}€</div>
+                                                    {item.notes && <div className="booking-selection__price-card-notes">{item.notes}</div>}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </Col>
+                            </Row>
+                        )}
+
                         {/* Price Breakdown Section */}
                         {showPriceBreakdown && calculationData && (
                             <Row className="mb-4">
@@ -650,6 +677,13 @@ const BookingSelection = ({ tripData }) => {
                                         </div>
 
                                         <div className="booking-selection__price-details">
+                                            {calculationData.unit_count > 0 && (
+                                                <div className="booking-selection__price-line d-flex justify-content-between">
+                                                    <span>{t('booking.unitCount', { defaultValue: 'Unit count' })}</span>
+                                                    <span>{calculationData.unit_count}</span>
+                                                </div>
+                                            )}
+
                                             {participants.adults > 0 && calculationData.total_adult_price > 0 && (
                                                 <div className="booking-selection__price-line d-flex justify-content-between">
                                                     <span>
