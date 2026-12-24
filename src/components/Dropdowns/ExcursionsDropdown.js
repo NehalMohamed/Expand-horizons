@@ -41,17 +41,11 @@ const ExcursionsDropdown = () => {
         
     };
 
-    // Event handler for main click.
-    const handleMainClick = () => {
-        navigate('/excursions');
-    };
-
     return (
         <DestinationTreeDropdown
             title={t('main_navbar.egypt_excursions')}
             destinations={destinations}
             loading={loading}
-            onMainClick={handleMainClick}
             onLocationClick={handleLocationClick}
             basePath="/excursions"
         />

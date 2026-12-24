@@ -7,7 +7,6 @@ const DestinationTreeDropdown = ({
   title, 
   destinations, 
   loading, 
-  onMainClick, 
   onLocationClick,
   basePath 
 }) => {
@@ -107,10 +106,9 @@ const DestinationTreeDropdown = ({
     }
   };
 
-  // Event handler for main click.
+  // Main toggle is not navigable; only destination items navigate.
   const handleMainClick = (e) => {
     e.preventDefault();
-    onMainClick();
   };
 
   // Event handler for item mouse enter.

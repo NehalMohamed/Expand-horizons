@@ -38,18 +38,11 @@ const DivingDropdown = () => {
         });
     };
 
-    // Event handler for main click.
-    const handleMainClick = () => {
-        // navigate('/diving/coming-soon');
-         navigate('/diving');
-    };
-
     return (
         <DestinationTreeDropdown
             title={t('main_navbar.egypt_diving')}
             destinations={destinations}
             loading={loading}
-            onMainClick={handleMainClick}
             onLocationClick={handleLocationClick}
             basePath="/diving"
         />
