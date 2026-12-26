@@ -56,7 +56,9 @@
 
     // Remove Bootstrap focus outline
     &:focus-visible {
-      box-shadow: $box-shadow, 0 0 0 0.25rem rgba($secondary-color, 0.25) !important;
+      box-shadow:
+        $box-shadow,
+        0 0 0 0.25rem rgba($secondary-color, 0.25) !important;
     }
 
     @include media-breakpoint-down(sm) {
@@ -281,7 +283,6 @@
       color: white !important;
     }
 
-
     @include media-breakpoint-down(sm) {
       height: 48px !important;
       font-size: 16px !important;
@@ -293,15 +294,13 @@
     padding-right: 0 !important;
   }
 
-
-
   // Custom datepicker styles
 
   .react-datepicker__wrapper,
-.react-datepicker__input-container,
-.react-datepicker__month-container {
-  contain: layout style;
-}
+  .react-datepicker__input-container,
+  .react-datepicker__month-container {
+    contain: layout style;
+  }
   .react-datepicker-wrapper {
     display: block !important;
   }
@@ -366,27 +365,27 @@
 
     .react-datepicker__time-container {
       border-left: 1px solid $light-bg;
-      
+
       .react-datepicker__time {
         background: white;
-        
+
         .react-datepicker__time-box {
           width: 100% !important;
-          
+
           ul.react-datepicker__time-list {
             padding: 0;
-            
+
             li.react-datepicker__time-list-item {
               height: 40px;
               line-height: 40px;
               padding: 0 10px;
               font-size: 14px;
               color: $primary-color;
-              
+
               &:hover {
                 background-color: $light-bg;
               }
-              
+
               &.react-datepicker__time-list-item--selected {
                 background-color: $secondary-color;
                 color: white;
@@ -437,7 +436,6 @@
   }
 }
 
-
 // Price Breakdown Styles
 .booking-selection__price-breakdown {
   background: rgba(white, 0.1);
@@ -480,29 +478,29 @@
 
 .booking-selection__checkbox {
   margin: $spacer-md 0;
-  
+
   .form-check-input {
     width: 20px;
     height: 20px;
     margin-right: $spacer-sm;
     border: 2px solid $secondary-color;
-    
+
     &:checked {
       background-color: $secondary-color;
       border-color: $secondary-color;
     }
-    
+
     &:focus {
       box-shadow: 0 0 0 0.2rem rgba($secondary-color, 0.25);
     }
   }
-  
+
   .form-check-label {
     color: white;
     font-size: 16px;
     font-weight: $font-weight-medium;
     cursor: pointer;
-    
+
     @include media-breakpoint-down(sm) {
       font-size: 14px;
     }
@@ -542,7 +540,8 @@
 
 .booking-selection__price-card {
   background: white;
-  color: #000;
+  // background-color: rgba(#fff, 0.25);
+  color: $secondary-color;
   border: 2px solid transparent;
   border-radius: 12px;
   padding: 12px 16px;

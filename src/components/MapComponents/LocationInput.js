@@ -36,7 +36,7 @@ const LocationInput = ({ label, onSelect, defaultValue, placeholder }) => {
       setResults([]);
     }
   }, [debouncedQuery]);
-  console.log("results ", results);
+  //console.log("results ", results);
   return (
     <div className="location-input">
       <div className="input-wrapper">

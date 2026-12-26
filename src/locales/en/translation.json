@@ -279,9 +279,9 @@
     "notRated": "Not Rated Yet",
     "stars": "Star",
     "prices": "Prices",
-    "Title":"Title",
-    "Price":"Price",
-    "Notes":"Notes"
+    "Title": "Title",
+    "Price": "Price",
+    "Notes": "Notes"
   },
   "booking": {
     "returnDate": {
@@ -420,7 +420,10 @@
     },
     "orderSummary": {
       "title": "Order Summary",
-      "total": "Total"
+      "total": "Total",
+      "UnitCount": "Unit Count",
+      "TripPrice": "Trip Price",
+      "ChildsPrice": "Childs Subtotal"
     },
     "giftCode": {
       "enterCode": "Enter promo or gift code",

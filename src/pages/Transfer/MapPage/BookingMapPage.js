@@ -99,7 +99,7 @@ const BookingMapPage = ({ goToNextStep }) => {
     setPickup(cord);
     setPickupAddress(addr);
   };
-  console.log("BookingMapPage pickupTitle:", pickupAddress);
+  // console.log("BookingMapPage pickupTitle:", pickupAddress);
 
   return (
     <div className="bookmap-wrapper">

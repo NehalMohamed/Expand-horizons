@@ -57,7 +57,7 @@
       margin-top: 20px;
       font-size: 18px;
     }
-    
+
     @include media-breakpoint-down(xs) {
       font-size: 16px;
     }
@@ -88,7 +88,7 @@
   .form-select {
     @extend .form-control;
 
-     @include media-breakpoint-down(sm) {
+    @include media-breakpoint-down(sm) {
       font-size: 16px;
       height: 44px;
     }
@@ -97,7 +97,7 @@
   .primaryBtn {
     border-radius: 25px;
     @include transition(all 0.3s ease);
-    
+
     @include media-breakpoint-down(md) {
       width: 100%;
       padding: 12px;
@@ -145,7 +145,7 @@
     }
   }
 }
-  
+
 // Responsive layout adjustments
 .profile-tab {
   .row {
@@ -154,8 +154,10 @@
       margin-right: -10px;
     }
   }
-  
-  .col-md-6, .col-md-4, .col-xs-12 {
+
+  .col-md-6,
+  .col-md-4,
+  .col-xs-12 {
     @include media-breakpoint-down(md) {
       padding-left: 10px;
       padding-right: 10px;
@@ -182,7 +184,7 @@
         height: 44px;
         padding: 10px 12px;
       }
-      
+
       .PhoneInputCountrySelect {
         min-width: 60px;
       }
@@ -212,7 +214,7 @@
     .card-body {
       padding: 15px 10px;
     }
-    
+
     h3 {
       margin-top: 15px;
       padding-bottom: 5px;

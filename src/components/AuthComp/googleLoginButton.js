@@ -28,7 +28,7 @@ const GoogleLoginButton = (props) => {
       if (userInfo && userInfo.data) {
         let { family_name, given_name, email } = userInfo.data;
         const redirectUrl = localStorage.getItem("redirect_after_login");
-        console.log("redirectUrl ", redirectUrl);
+        //console.log("redirectUrl ", redirectUrl);
         if (props.login) {
           let formData = {
             email: email,

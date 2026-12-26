@@ -23,7 +23,7 @@ const CarCategoriesPage = ({ goToNextStep }) => {
 
   // Persists selected vehicle and continues to destination selection.
   const handleCategorySelect = (tripType, category) => {
-    console.log("vehicle_id ", category);
+    //console.log("vehicle_id ", category);
     localStorage.setItem("horizon_pos_vehicle_id", category?.id);
     localStorage.setItem("horizon_pos_vehicle_name", category?.category_name);
     // navigate("/Destinations", {
