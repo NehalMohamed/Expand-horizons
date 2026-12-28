@@ -419,6 +419,7 @@ const BookingSelection = ({ tripData, TripPricesData }) => {
             trip: tripData,
             childAges: numericChildAges,
             pendingBooking: bookingData,
+            calculationData,
             returnPath: window.location.pathname,
           },
         });

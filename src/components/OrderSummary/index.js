@@ -199,7 +199,7 @@ const OrderSummary = ({ availabilityData, preview }) => {
 
   if (!summaryData && preview) {
     //console.log("summaryData ", preview);
-    const { trip, booking } = preview;
+    const { trip, booking, calculation } = preview;
     let pax = `${booking.total_pax || 0} ${t("bookings.adults")}`;
     if (booking.child_num > 0) {
       pax += `, ${booking.child_num} ${t("bookings.children")}`;
@@ -232,7 +232,77 @@ const OrderSummary = ({ availabilityData, preview }) => {
                 <FaUsers className="detail-icon" />
                 <p className="detail-text">{pax}</p>
               </div>
+              {booking.trip_return_dateStr && (
+                <div className="detail-item">
+                  <FaCalendarAlt className="detail-icon" />
+                  <p className="detail-text">
+                    <strong>{t("bookings.returnDate")}:</strong>{" "}
+                    {booking.trip_return_dateStr}
+                  </p>
+                </div>
+              )}
+              {booking.is_two_way && booking.trip_type === 2 && (
+                <div className="detail-item">
+                  <FaExchangeAlt className="detail-icon" />
+                  <p className="detail-text">{t("booking.twoWayTransfer")}</p>
+                </div>
+              )}
+              <div className="detail-item">
+                <FaMoneyBillWave className="detail-icon" />
+                <p className="detail-text">{t("bookings.resevePay")}</p>
+              </div>
             </div>
+            {calculation && (
+              <div className="total-section">
+                {calculation.unit_count > 0 && (
+                  <>
+                    <div className="total-row">
+                      <span className="total-label">
+                        {t("bookings.orderSummary.UnitCount")}
+                      </span>
+                      <span className="total-price">
+                        {calculation.unit_count}
+                      </span>
+                    </div>
+                    <hr />
+                  </>
+                )}
+                {calculation.total_adult_price > 0 && (
+                  <>
+                    <div className="total-row">
+                      <span className="total-label">
+                        {t("bookings.orderSummary.TripPrice")}
+                      </span>
+                      <span className="total-price">
+                        {calculation.total_adult_price}
+                      </span>
+                    </div>
+                    <hr />
+                  </>
+                )}
+                {calculation.total_child_price > 0 && (
+                  <>
+                    <div className="total-row">
+                      <span className="total-label">
+                        {t("bookings.orderSummary.ChildsPrice")}
+                      </span>
+                      <span className="total-price">
+                        {calculation.total_child_price}
+                      </span>
+                    </div>
+                    <hr />
+                  </>
+                )}
+                <div className="total-row">
+                  <span className="total-label">
+                    {t("bookings.orderSummary.total")}
+                  </span>
+                  <span className="total-price">
+                    {calculation.final_price} {companyCurrencySymbol}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

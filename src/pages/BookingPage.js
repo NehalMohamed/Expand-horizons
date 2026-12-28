@@ -29,6 +29,7 @@ const BookingPage = () => {
   const [pendingBooking, setPendingBooking] = useState(null);
   const [returnPath, setReturnPath] = useState('/');
   const [bookingError, setBookingError] = useState('');
+  const [calculationData, setCalculationData] = useState(null);
 
   useEffect(() => {
     if (state?.trip) {
@@ -39,6 +40,10 @@ const BookingPage = () => {
     if (state?.pendingBooking) {
       setPendingBooking(state.pendingBooking);
       setReturnPath(state.returnPath || '/');
+    }
+
+    if (state?.calculationData) {
+      setCalculationData(state.calculationData);
     }
 
     if (state?.availabilityData) {
@@ -169,7 +174,7 @@ const BookingPage = () => {
           <Col lg={5}>
             <OrderSummary
               availabilityData={availabilityData}
-              preview={pendingBooking && tripData ? { trip: tripData, booking: pendingBooking } : null}
+              preview={pendingBooking && tripData ? { trip: tripData, booking: pendingBooking, calculation: calculationData } : null}
             />
           </Col>
         </Row>
