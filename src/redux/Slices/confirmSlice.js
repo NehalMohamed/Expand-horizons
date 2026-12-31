@@ -94,7 +94,7 @@ const confirmSlice = createSlice({
       .addCase(confirmTransferBooking.fulfilled, (state, action) => {
         state.loading = false;
         state.success = true;
-        state.confirmed = action.payload === true;
+        state.confirmed = action.payload?.success === true;
       })
       .addCase(confirmTransferBooking.rejected, (state, action) => {
         state.loading = false;

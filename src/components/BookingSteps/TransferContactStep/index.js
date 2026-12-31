@@ -197,13 +197,18 @@ const TransferContactStep = ({ MapData }) => {
           }),
         ).unwrap();
 
-        if (result === true) {
+        if (result?.success === true) {
           if (localStorage.getItem("isGuest") === "true") {
             localStorage.removeItem("token");
             localStorage.removeItem("user");
             localStorage.removeItem("isGuest");
           }
           setShowBookingModal(true);
+        } else {
+          setPopupMessage(
+            result?.msg || t("bookings.contact.bookingConfirmationFailed"),
+          );
+          setShowPopup(true);
         }
       }
     } catch (error) {
