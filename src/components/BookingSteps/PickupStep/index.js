@@ -219,6 +219,7 @@ const PickupStep = ({ onNext, tripData, availabilityData, childAges }) => {
       const bookingData = {
         id: bookingId,
         trip_id: tripData?.trip_id,
+        vehicle_id: 0,
         client_id: clientId,
         client_email: "",
         client_name: "",

@@ -379,6 +379,7 @@ const BookingSelection = ({ tripData, TripPricesData }) => {
     const bookingData = {
       id: 0,
       trip_id: tripData?.trip_id,
+      vehicle_id: 0,
       client_id: clientId,
       client_email: "",
       client_name: "",
