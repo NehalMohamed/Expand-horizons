@@ -1,7 +1,7 @@
 // Module overview: MainNavbar component and its UI interaction logic.
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useNavigate, NavLink } from "react-router-dom";
+import { useNavigate, NavLink, useLocation } from "react-router-dom";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import {
   FaSearch,
@@ -21,6 +21,13 @@ import { fetchBookingCount } from "../../redux/Slices/bookingListSlice";
 // Component: renders main navbar UI and related interactions.
 const MainNavbar = () => {
   const [showSearch, setShowSearch] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const location = useLocation();
+
+  // Close the mobile menu after navigating to another page
+  useEffect(() => {
+    setExpanded(false);
+  }, [location.pathname]);
   const wishlistCount = useSelector((state) => state.wishlist.count);
   const bookingCount = useSelector((state) => state.bookingList.count);
   const dispatch = useDispatch();
@@ -48,7 +55,13 @@ const MainNavbar = () => {
   };
 
   return (
-    <Navbar expand="lg" className="main-navbar" sticky="top">
+    <Navbar
+      expand="lg"
+      className="main-navbar"
+      sticky="top"
+      expanded={expanded}
+      onToggle={setExpanded}
+    >
       <Container>
         <Navbar.Brand as={NavLink} to="/" className="brand-logo">
           <img

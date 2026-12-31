@@ -8,6 +8,13 @@ import { AuthModalProvider } from "./components/AuthComp/AuthModal";
 import App from "./App";
 import { initCompanyCurrency } from "./utils/companyCurrency";
 
+// Harmless browser warning (e.g. from the date picker) that triggers the dev error overlay
+window.addEventListener("error", (e) => {
+  if (e.message?.includes("ResizeObserver loop")) {
+    e.stopImmediatePropagation();
+  }
+});
+
 var createHistory = require("history").createBrowserHistory;
 export const history = createHistory();
 const root = ReactDOM.createRoot(document.getElementById("root"));

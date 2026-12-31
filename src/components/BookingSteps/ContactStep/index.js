@@ -154,6 +154,7 @@ const ContactStep = ({ onNext, tripData, availabilityData, childAges }) => {
       const bookingData = {
         id: bookingId,
         trip_id: summaryData?.trip_id,
+        vehicle_id: 0,
         client_id: summaryData?.client_id,
         client_email: contactInfo.email,
         client_phone: contactInfo.phone,
@@ -198,13 +199,19 @@ const ContactStep = ({ onNext, tripData, availabilityData, childAges }) => {
 
       const result = await dispatch(confirmBooking(confirmData)).unwrap();
 
-      if (result === true) {
+      if (result?.success === true) {
         if (localStorage.getItem("isGuest") === "true") {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           localStorage.removeItem("isGuest");
         }
         setShowBookingModal(true);
+      } else {
+        setPopupMessage(
+          result?.msg || t("bookings.contact.bookingConfirmationFailed"),
+        );
+        setPopupType("alert");
+        setShowPopup(true);
       }
     } catch (error) {
       setPopupMessage(error.message);
